@@ -1,0 +1,14 @@
+IGI
+
+Odjeća je prilagođena prema korisnikovoj fotografiji lik_za_stan.webp.
+Glava je oblikovana prema fotografiji Realistični portret bradatog muškarca.png.
+Pomoćni profil izrađen je ugrađenim alatom ImageGen prema istom portretu.
+Zadatak za profil bio je zadržati crte lica, pune obraze, valovitu kosu te
+punu bradu i prikazati ih iz strogo bočnog kuta pod neutralnim svjetlom.
+Igi koristi vlastiti model i teksture.
+Zajednički kostur i animacije hoda izvedeni su iz CC0 građe Grab3D.
+https://grab3d.com/models/characters/man-in-t-shirt/
+Pojedinosti o licenci osnove nalaze se u assets/character/LICENSE.txt.
+
+Glas je lokalna hrvatska sinteza Microsoft Matej (hr-HR).
+Replike i WAV datoteke pripadaju ovom liku.

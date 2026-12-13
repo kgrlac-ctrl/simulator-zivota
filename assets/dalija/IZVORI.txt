@@ -1,0 +1,17 @@
+DALIJA — MODEL I GLAS
+
+Dalija je lik od 22 godine. Aktivni model je dalija-3d.glb. Jedini izvor
+fotografije lica je korisnički portret „dalija faca.png”. Profil i tjeme
+procijenjeni su iz jednog pogleda. Prijašnji dalija.glb nije u upotrebi.
+
+Tijelo, kostur, težine kostiju, izvorni pramenovi, tkanina i detalji odjeće
+potječu iz korisnikova projekta 3d / Photoreal Avatar Lab (app/avatar.js).
+Anatomska osnova MakeHuman CC0, prema izvornoj dokumentaciji projekta.
+Pretvorba u GLB i oblikovanje glave nalaze se u izrada/dalija-3d/uvoz.py.
+Prilagođene materijale (app/materials.js), hod i inverznu kinematiku
+(app/lab.js) izvršava igra/dalija.js u PlayCanvasu. Za prikaz je potreban
+taj kôd jer sama datoteka GLB ne sadrži programske materijale odjeće.
+
+Hrvatski glas Microsoft Gabrijela generiran je jednokratno pomoću Edge TTS-a.
+MP3 zapisi reproduciraju se lokalno u pregledniku. Tempo i visina prilagođeni
+su pojedinim replikama. Dijalekt je sačuvan u tekstu replika i titlovima.

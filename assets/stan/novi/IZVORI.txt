@@ -1,0 +1,15 @@
+REKONSTRUIRANI STAN
+
+Geometrija, položaj namještaja i glavni prozori temelje se na fotografijama
+iz Stan_reference/01_RASPORED. Slike odabira prostorija potječu iz
+Stan_reference/02_POJEDNOSTAVLJENI_IZGLED.
+
+Prema uzorcima s izvornih fotografija pripremljeni su parket, pločice,
+obloge ormara, posteljina, radio, tipkovnica laptopa, knjige i pogled
+kroz prozor. Za zajedničke teksture tkanine i žbuke izvori su navedeni
+u nadređenoj mapi.
+
+Tapeta je rekonstruirana pomoću ugrađenog alata ImageGen prema fotografiji
+07_dnevni_kauc_i_tapeta. Zadatak je bio izravnati plohu, zadržati kompoziciju
+i boje izvornog motiva te dopuniti dijelove zaklonjene namještajem.
+Pripremljena je kao plošna JPG tekstura za postojeći 3D zid.

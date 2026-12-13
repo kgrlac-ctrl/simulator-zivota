@@ -1,0 +1,5 @@
+Ruka i cigareta izrezane su iz izvornih slika stana koje je priložio korisnik
+(slike 1 i 10). Fotografije su maskirane i spremljene s prozirnom pozadinom.
+
+Pivo i zatvorena šaka originalni su slikovni elementi izrađeni ugrađenim alatom
+ImageGen za ovu igru. Vlastita animacija ruke i čestice dima nalaze se u hands.js.

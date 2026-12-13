@@ -1,0 +1,22 @@
+ZVUK I GOVOR
+
+Dijalozi i svi zvučni efekti izrađeni su za Simulator života.
+Hrvatski glas uživo pruža lokalna usluga govora na računalu igrača
+ako je preglednik prepoznaje. Na drugim računalima igra može pustiti
+priložene glasovne zapise. Snimke sadrže izvorne replike iz igre.
+
+Za izradu MP3 zapisa korišteni su hrvatski formantni glasovi eSpeak NG
+(hr+m3 i hr+m2), paket espeakng-loader 0.2.4 i enkoder LAME preko
+paketa lameenc 1.9.0. Izgovorene replike nastale su lokalno.
+Autori eSpeaka navode da licenca programa ne obuhvaća govorni izlaz
+njegove izvorne formantne sinteze.
+
+eSpeak NG (GPL-3.0-or-later)
+https://github.com/espeak-ng/espeak-ng
+Objašnjenje licence govornog izlaza
+https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/
+LAME
+https://lame.sourceforge.io/
+
+Koraci, šamar, vrata, upaljač, gutljaji, predmeti i sobni šum
+sintetiziraju se u pregledniku putem sučelja Web Audio.

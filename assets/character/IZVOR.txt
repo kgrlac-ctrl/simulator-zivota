@@ -1,0 +1,14 @@
+Model cimera
+
+Man in T-Shirt and Jeans, Grab3D
+https://grab3d.com/models/characters/man-in-t-shirt/
+https://grab3d.com/dl/man-in-t-shirt-rigged/man-in-t-shirt-rigged.glb
+
+Model, teksture i animacija hoda objavljeni su pod licencom CC0 1.0.
+Izvorna izjava o podrijetlu i pravima nalazi se u datoteci LICENSE.txt.
+
+Goran koristi 32 500 trokuta u jednoj mreži, s više geometrije oko očiju,
+nosa i usta. Tekstura od 2048 × 2048 daje najveću gustoću detalja licu.
+U mekano sjenčanje mreže uključene su fotogrametrijske teksture modela,
+sitni reljef kože i tkanine te prilagođene nijanse odjeće.
+Gledanje prema igraču, mirovanje i reakcija na dodir animiraju se tijekom igre.

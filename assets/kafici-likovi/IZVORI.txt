@@ -1,0 +1,14 @@
+MATIJA I DANIJEL
+
+Lica, frizure, odjeća i tetovaža prilagođeni su prema korisnikovim
+datotekama iz Matija_i_Danijel_reference.zip. Danijelove hlače i obuća
+rekonstruirane su kao neutralan nastavak fotografije koja završava u struku.
+
+Geometrija, koštani raspored i težine potječu iz iste MakeHuman CC0
+osnove koju koristi Dalija. Muški oblici temelje se na datotekama
+caucasian-male-young, universal-male-young-averagemuscle-maxweight i
+universal-male-young-maxmuscle-averageweight iz MakeHuman repozitorija.
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
+
+Priprema modela: izrada/pripremi-matiju-danijela.py.
+Materijali, animacija i rute: igra/kafici-likovi.js.
