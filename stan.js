@@ -340,8 +340,7 @@ async function buildApartment(app,root=app.root){
   }
   diningChair(1.48,.72,PI*.71,'ochre');
   diningChair(2.68,.99,PI+.23,'teal');
-  const guestSeat={x:2.87,z:-.69,yaw:-.41*180/PI};
-  diningChair(guestSeat.x,guestSeat.z,-.41,'teal');
+  diningChair(2.87,-.69,-.41,'teal');
   sofa(2.92,-1.98,0,.81,'teal');
   lathe('teal',2.92,0,-1.28,[[.246,.029],[.251,.073],[.256,.345],[.231,.381],[0,.39]],28);
   block(2.92,-1.28,.49,.49,0,.39);
@@ -467,11 +466,6 @@ async function buildApartment(app,root=app.root){
   }
   b.finish(root);
   return {solids,windowPanes,rugs,items,doors,ceiling:H,laptopScreen,radioPosition,portrait,sugarLines,
-    guestSeat,
     tableSeat:[2.68,1.155,.985],
-    laptopSeat:[.56,1.155,6.414],
-    resident:{definition:window.DALIJA,x:-.31,z:1.04,visits:[
-      [-.67,1.39],[-2.66,.84],[-.40,-.66],[.29,.19],[-2.57,-.39],
-      [3.38,1.69],[1.23,-.83],[2.43,3.22],[1.49,4.40]
-    ]}};
+    laptopSeat:[.56,1.155,6.414]};
 }

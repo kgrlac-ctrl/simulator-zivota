@@ -403,14 +403,15 @@ function cafePedestrianShadow(app){
   return material;
 }
 
-window.createCafePedestrians=async function(app,world){
+window.createCafePedestrians=async function(app,world,audio,caption){
   const navigation=createOutdoorNavigation(world),shadowMaterial=cafePedestrianShadow(app);
   const people=await Promise.all([
-    {name:'Matija',x:-2.43,z:1.04,speed:.98,yaw:67,wait:2.1},
-    {name:'Danijel',x:6.62,z:1.37,speed:1.16,yaw:231,wait:.75}
+    {name:'Igi',x:-2.43,z:1.04,speed:.98,yaw:67,wait:2.1}
   ].map(async start=>{
-    const model='assets/kafici-likovi/'+start.name.toLowerCase()+'.glb';
-    const resident=await createRiggedResident(app,{name:start.name,model,createPose:createCafePersonPose});
+    const [resident,voice]=await Promise.all([
+      createRiggedResident(app,window.IGI),
+      createIgiVoice(window.IGI,audio,caption)
+    ]);
     const nearest=navigation.nearest(start.x,start.z);
     if(!nearest)throw new Error('Nedostaju prohodne putanje ispred kafića.');
     const shadow=new pc.Entity(start.name+' · sjena');
@@ -422,16 +423,14 @@ window.createCafePedestrians=async function(app,world){
     resident.root.setPosition(nearest.x,ground,nearest.z);
     resident.root.setEulerAngles(0,start.yaw,0);
     shadow.setPosition(nearest.x,ground+.006,nearest.z);
-    return {...start,...resident,x:nearest.x,z:nearest.z,ground,shadow,path:[],visits:new Map(),blocked:0,walking:false,poseTime:0};
+    return {...start,...resident,voice,x:nearest.x,z:nearest.z,ground,shadow,path:[],visits:new Map(),blocked:0,walking:false,poseTime:0};
   }));
   const angle=(a,b)=>((a-b+540)%360+360)%360-180;
   const gap=(x,z,other)=>Math.hypot(x-other.x,z-other.z);
   function update(dt,player){
     for(const person of people){
-      const other=people.find(other=>other!==person);
       const distant=gap(person.x,person.z,player);
       const canPassPeople=(x,z)=>
-        (gap(x,z,other)>=.63||gap(x,z,other)>gap(person.x,person.z,other)+.0001)&&
         (gap(x,z,player)>=.51||gap(x,z,player)>distant+.0001);
       const walkable=(x,z)=>navigation.free(x,z)&&canPassPeople(x,z);
       person.wait=Math.max(0,person.wait-dt);
@@ -473,6 +472,7 @@ window.createCafePedestrians=async function(app,world){
       person.root.setPosition(person.x,person.ground,person.z);
       person.root.setEulerAngles(0,person.yaw,0);
       person.shadow.setPosition(person.x,person.ground+.006,person.z);
+      person.voice.update(dt,person.root.getPosition(),distant<4.4);
       const look=Math.atan2(player.x-person.x,player.z-person.z)*180/Math.PI;
       person.poseTime+=dt;
       // Distant poses are updated less often. Navigation always uses every frame.
@@ -484,5 +484,5 @@ window.createCafePedestrians=async function(app,world){
     }
   }
   const status=()=>people.map(({name,x,z,walking})=>({name,x,z,walking,area:navigation.areaAt(x,z)?.id}));
-  return {update,status};
+  return {update,status,stop(){for(const person of people)person.voice.stop()}};
 };

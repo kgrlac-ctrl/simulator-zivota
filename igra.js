@@ -410,7 +410,7 @@
       guest.update(dt,player,Math.hypot(player.x-position.x,player.z-position.z)<4.4&&lineOfSight(position));
     }
     const area=roomAt(player.x,player.z);
-    if(voice||guest||restaurant&&area?.id==='mcdonalds'||media.isRadioOn())audio.placeListener(camera);
+    if(voice||guest||world.pedestrians||restaurant&&area?.id==='mcdonalds'||media.isRadioOn())audio.placeListener(camera);
     restaurant?.update(dt,player,area?.id==='mcdonalds',clickActions.trace);
     world.pedestrians?.update(dt,player);
     media.update();clickActions.update(dt);
@@ -453,7 +453,7 @@
           world.resident?loadResident(root,world.resident):{},
           world.guestSeat?createSuitGuest(app,root,world.guestSeat,audio,caption):null,
           world.restaurant?createRestaurantStaff(app,root,world.restaurant,audio,caption):null,
-          location.id==='kafici'?createCafePedestrians(app,world):null
+          location.id==='kafici'?createCafePedestrians(app,world,audio,caption):null
         ]);
         if(pedestrians)world.pedestrians=pedestrians;
         const clickActions=createClickActions(app,world,camera,character.resident,hands,audio,clickResult,location.id==='stan'?boss:null,guest,restaurant);
@@ -521,7 +521,7 @@
     }catch(error){console.error(error);state='menu';document.exitPointerLock?.();el('entry-status').textContent='Lokacija se nije učitala. Provjeri je li u Chromeu uključeno grafičko ubrzanje pa ponovno učitaj igru.'}
     finally{enter.disabled=false;enter.querySelector('span').textContent=location.button}
   };
-  function pause(id='predah'){if(state!=='playing'||battleEnding())return;state='paused';keys.clear();leaveSeat(true);seatMove=null;urination.stop();media.pause(true);voice?.stop();guest?.stop();restaurant?.stop();audio.pause(true);app.autoRender=false;hands.visible(false);el('hands').hidden=true;hud.hidden=true;if(document.pointerLockElement)document.exitPointerLock();el('pause-place').textContent=world.rooms.find(r=>r.id===activeRoom)?.name||'';showPanel(id)}
+  function pause(id='predah'){if(state!=='playing'||battleEnding())return;state='paused';keys.clear();leaveSeat(true);seatMove=null;urination.stop();media.pause(true);voice?.stop();guest?.stop();world.pedestrians?.stop();restaurant?.stop();audio.pause(true);app.autoRender=false;hands.visible(false);el('hands').hidden=true;hud.hidden=true;if(document.pointerLockElement)document.exitPointerLock();el('pause-place').textContent=world.rooms.find(r=>r.id===activeRoom)?.name||'';showPanel(id)}
   function resume(){if(state!=='paused')return;lock();audio.unlock();panel.close();playUI()}
   el('resume').onclick=resume;el('pause').onclick=()=>pause();
   el('boss-start').onclick=startBoss;
