@@ -467,5 +467,9 @@ async function buildApartment(app,root=app.root){
   b.finish(root);
   return {solids,windowPanes,rugs,items,doors,ceiling:H,laptopScreen,radioPosition,portrait,sugarLines,
     tableSeat:[2.68,1.155,.985],
-    laptopSeat:[.56,1.155,6.414]};
+    laptopSeat:[.56,1.155,6.414],
+    resident:{definition:window.IGI,x:-.31,z:1.04,visits:[
+      [-.67,1.39],[-2.66,.84],[-.40,-.66],[.29,.19],[-2.57,-.39],
+      [3.38,1.69],[1.23,-.83],[2.43,3.22],[1.49,4.40]
+    ]}};
 }

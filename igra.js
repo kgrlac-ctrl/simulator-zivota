@@ -449,13 +449,11 @@
       try{
         const world={...await location.build(app,root),root,rooms:location.rooms};
         const media=await createApartmentMedia(app,audio,world,context.note);
-        const [character,guest,restaurant,pedestrians]=await Promise.all([
+        const [character,guest,restaurant]=await Promise.all([
           world.resident?loadResident(root,world.resident):{},
           world.guestSeat?createSuitGuest(app,root,world.guestSeat,audio,caption):null,
-          world.restaurant?createRestaurantStaff(app,root,world.restaurant,audio,caption):null,
-          location.id==='kafici'?createCafePedestrians(app,world,audio,caption):null
+          world.restaurant?createRestaurantStaff(app,root,world.restaurant,audio,caption):null
         ]);
-        if(pedestrians)world.pedestrians=pedestrians;
         const clickActions=createClickActions(app,world,camera,character.resident,hands,audio,clickResult,location.id==='stan'?boss:null,guest,restaurant);
         const urination=createUrination(app,camera,clickActions.trace,audio,urineHit,root);
         scene={world,media,clickActions,urination,guest,restaurant,...character};
